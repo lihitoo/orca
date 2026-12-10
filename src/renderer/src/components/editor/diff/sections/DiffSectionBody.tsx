@@ -30,6 +30,8 @@ import { useMonacoTheme } from '@/lib/editor/appearance/use-monaco-theme'
 import { wholeFileDiffTintClass } from '../monaco-view/whole-file-diff-tint'
 import { monacoTypographyOptions } from '@/lib/editor/appearance/editor-typography'
 import type { EditorTypography } from '../../../../../../shared/editor/editor-typography'
+import { filePreviewForPath } from '../../../../../../shared/file-preview/file-preview-kind'
+import { WorkingTreeAudioPreview } from '../../document-media/WorkingTreeAudioPreview'
 
 const ImageDiffViewer = lazy(() => import('../large-files/ImageDiffViewer'))
 
@@ -194,6 +196,15 @@ export function DiffSectionBody({
             {t('auto.components.editor.DiffSectionBody.cef4cf0ff5', 'Retry')}
           </Button>
         </div>
+      ) : section.area &&
+        section.operation &&
+        section.status !== 'deleted' &&
+        filePreviewForPath(section.path)?.kind === 'audio' ? (
+        <WorkingTreeAudioPreview
+          key={`${section.key}:${section.contentGeneration ?? 0}`}
+          file={section.operation.file}
+          sectionPath={section.path}
+        />
       ) : section.diffResult?.kind === 'binary' ? (
         section.diffResult.tooLarge ? (
           <DiffTooLargeNotice forConnection={section.diffResult.tooLargeForConnection} />

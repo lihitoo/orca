@@ -1,6 +1,7 @@
 import type { GitDiffResult } from '../../../../../../shared/git/diff/git-diff-compare-types'
 import { shouldLoadCombinedDiffOnDemand } from '../../combined-diff/load-sections/combined-diff-on-demand-load'
 import type { DiffSection } from './diff-section-types'
+import { filePreviewForPath } from '../../../../../../shared/file-preview/file-preview-kind'
 import {
   countLinesLikeSplit,
   type DiffLineCounts
@@ -13,6 +14,12 @@ const DIFF_SECTION_HEADER_HEIGHT = 28
 const DIFF_UNCHANGED_CONTEXT_LINE_ESTIMATE = 12
 const MAX_UNMEASURED_TEXT_BODY_LINES = 80
 const LARGE_DIFF_FALLBACK_BODY_HEIGHT = 160
+
+export function getAudioDiffContentHeight(filePath: string): number | undefined {
+  return filePreviewForPath(filePath)?.kind === 'audio'
+    ? LARGE_DIFF_FALLBACK_BODY_HEIGHT - DIFF_SECTION_PADDING_HEIGHT
+    : undefined
+}
 
 type DiffSectionBodyHeightInput = {
   measuredContentHeight: number | undefined
@@ -133,7 +140,7 @@ export function getDiffSectionRowEstimatedHeight(
 ): number {
   return getDiffSectionEstimatedHeight({
     collapsed: section.collapsed,
-    measuredContentHeight,
+    measuredContentHeight: getAudioDiffContentHeight(section.path) ?? measuredContentHeight,
     originalContent: section.originalContent,
     modifiedContent: section.modifiedContent,
     changedLineCount:

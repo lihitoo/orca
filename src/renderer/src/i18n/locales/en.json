@@ -26590,6 +26590,9 @@
     "updateFailed": "Failed to update project field"
   },
   "mediaPreview": {
+    "workingTree": "Previewing the current working file.",
+    "loading": "Loading audio...",
+    "retry": "Retry",
     "unavailable": "Unable to play this media file. The file may be unavailable or use an unsupported codec."
   },
   "workspace": {

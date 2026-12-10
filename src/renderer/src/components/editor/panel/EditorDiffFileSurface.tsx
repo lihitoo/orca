@@ -7,6 +7,8 @@ import { DiffViewer, ImageDiffViewer, MarkdownPreview } from '../editor-lazy-vie
 import { ExternalFileChangeBanner } from '../external-changes/ExternalFileChangeBanner'
 import { MarkdownPreviewSizeGate } from '../markdown-preview/render-tree/MarkdownPreviewSizeGate'
 import type { useMarkdownDocuments } from '../markdown/documents/useMarkdownDocuments'
+import { filePreviewForPath } from '../../../../../shared/file-preview/file-preview-kind'
+import { WorkingTreeAudioPreview } from '../document-media/WorkingTreeAudioPreview'
 
 type MarkdownDocumentsController = ReturnType<typeof useMarkdownDocuments>
 
@@ -55,6 +57,13 @@ export function EditorDiffFileSurface({
   }
 
   const isEditable = activeFile.diffSource === 'unstaged'
+  if (
+    (isEditable || activeFile.diffSource === 'staged') &&
+    filePreviewForPath(activeFile.filePath)?.kind === 'audio' &&
+    !(diffContent.kind === 'binary' && diffContent.modifiedDeleted)
+  ) {
+    return <WorkingTreeAudioPreview key={activeFile.id} file={activeFile} />
+  }
   if (diffContent.kind === 'binary') {
     if (diffContent.tooLarge) {
       return <DiffTooLargeNotice forConnection={diffContent.tooLargeForConnection} />

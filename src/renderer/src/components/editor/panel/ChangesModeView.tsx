@@ -6,6 +6,8 @@ import type { GitStatusEntry } from '../../../../../shared/git/status/git-status
 import { ConflictBanner } from '../conflict-review/ConflictComponents'
 import { getDiffContentSignature } from '../diff/sections/diff-content-signature'
 import { useTranslate } from '@/i18n/use-translate'
+import { filePreviewForPath } from '../../../../../shared/file-preview/file-preview-kind'
+import { WorkingTreeAudioPreview } from '../document-media/WorkingTreeAudioPreview'
 
 const DiffViewer = lazy(() => import('../diff/monaco-view/DiffViewer'))
 
@@ -42,6 +44,12 @@ export function ChangesModeView({
         {t('auto.components.editor.ChangesModeView.54e0035b15', 'Loading diff...')}
       </div>
     )
+  }
+  if (
+    filePreviewForPath(activeFile.filePath)?.kind === 'audio' &&
+    !(dc.kind === 'binary' && dc.modifiedDeleted)
+  ) {
+    return <WorkingTreeAudioPreview key={activeFile.id} file={activeFile} />
   }
   if (dc.kind === 'binary') {
     return (

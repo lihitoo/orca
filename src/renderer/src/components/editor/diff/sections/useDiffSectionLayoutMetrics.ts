@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { computeLineStats } from './diff-line-stats'
 import {
   getDiffSectionBodyHeight,
+  getAudioDiffContentHeight,
   getLargeDiffFallbackBodyHeight,
   isIntrinsicHeightImageDiff,
   usesLargeDiffFallbackHeight
@@ -53,7 +54,7 @@ export function useDiffSectionLayoutMetrics({
   const sectionBodyHeight = isLargeDiffLimited
     ? getLargeDiffFallbackBodyHeight()
     : getDiffSectionBodyHeight({
-        measuredContentHeight: sectionHeight,
+        measuredContentHeight: getAudioDiffContentHeight(section.path) ?? sectionHeight,
         originalContent: section.originalContent,
         modifiedContent: section.modifiedContent,
         changedLineCount,
